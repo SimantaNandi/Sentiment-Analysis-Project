@@ -1,0 +1,13 @@
+narrative,subject,video,creator,model,model_type,sentiment,count,percentage
+Laika,Animal space mission narrative,What Happened to Laika in Space? The Space Dog,Mr Scientific,TextBlob,Rule-based,Neutral,16862,41.44
+Laika,Animal space mission narrative,What Happened to Laika in Space? The Space Dog,Mr Scientific,TextBlob,Rule-based,Negative,16398,40.29
+Laika,Animal space mission narrative,What Happened to Laika in Space? The Space Dog,Mr Scientific,TextBlob,Rule-based,Positive,7435,18.27
+Laika,Animal space mission narrative,What Happened to Laika in Space? The Space Dog,Mr Scientific,Twitter-RoBERTa,Transformer,Negative,29066,71.5
+Laika,Animal space mission narrative,What Happened to Laika in Space? The Space Dog,Mr Scientific,Twitter-RoBERTa,Transformer,Neutral,7956,19.57
+Laika,Animal space mission narrative,What Happened to Laika in Space? The Space Dog,Mr Scientific,Twitter-RoBERTa,Transformer,Positive,3631,8.93
+Komarov,Human space mission narrative,Story of Man Who Fell From Space!,Mr Scientific,TextBlob,Rule-based,Neutral,3910,53.51
+Komarov,Human space mission narrative,Story of Man Who Fell From Space!,Mr Scientific,TextBlob,Rule-based,Negative,1749,23.94
+Komarov,Human space mission narrative,Story of Man Who Fell From Space!,Mr Scientific,TextBlob,Rule-based,Positive,1648,22.55
+Komarov,Human space mission narrative,Story of Man Who Fell From Space!,Mr Scientific,Twitter-RoBERTa,Transformer,Negative,3224,44.19
+Komarov,Human space mission narrative,Story of Man Who Fell From Space!,Mr Scientific,Twitter-RoBERTa,Transformer,Neutral,2983,40.89
+Komarov,Human space mission narrative,Story of Man Who Fell From Space!,Mr Scientific,Twitter-RoBERTa,Transformer,Positive,1088,14.91

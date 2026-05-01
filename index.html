@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotions in Orbit | Comparative Sentiment Analysis</title>
+  <meta name="description" content="Interactive Digital Humanities website comparing rule-based and transformer sentiment analysis of YouTube comments on Laika and Vladimir Komarov space narratives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cosmic-bg" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+    <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span><span class="star s5"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Go to homepage">
+      <span class="brand-mark">DH</span>
+      <span>Sentiment Observatory</span>
+    </a>
+    <nav class="nav">
+      <a href="#overview">Overview</a>
+      <a href="#explorer">Explorer</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#findings">Findings</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Digital Humanities · YouTube Comments · Space Narratives</p>
+        <h1>Emotions in Orbit</h1>
+        <p class="subtitle">A comparative sentiment analysis of audience responses to animal and human space mission tragedies using TextBlob and Twitter-RoBERTa.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#explorer">Explore dashboard</a>
+          <a class="btn secondary" href="data/sentiment_summary.csv" download>Download data CSV</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel reveal">
+        <div class="mission-card">
+          <span class="mission-icon">🐕</span>
+          <div>
+            <h3>Laika Narrative</h3>
+            <p>“What Happened to Laika in Space? The Space Dog”</p>
+          </div>
+        </div>
+        <div class="mission-card">
+          <span class="mission-icon">👨‍🚀</span>
+          <div>
+            <h3>Komarov Narrative</h3>
+            <p>“Story of Man Who Fell From Space!”</p>
+          </div>
+        </div>
+        <div class="metric-ribbon">
+          <div><strong>4</strong><span>analysis runs</span></div>
+          <div><strong>2</strong><span>models</span></div>
+          <div><strong>47,960</strong><span>total classified comments*</span></div>
+        </div>
+        <p class="tiny-note">*Totals are based on the available notebook outputs after cleaning and English-language filtering.</p>
+      </aside>
+    </section>
+
+    <section id="overview" class="section overview-grid">
+      <article class="glass-card wide reveal">
+        <p class="eyebrow">Research Question</p>
+        <h2>How do audience sentiments differ across Laika and Vladimir Komarov narratives when measured through rule-based and transformer-based sentiment models?</h2>
+        <p>The study compares two kinds of public memory around space tragedy: one centered on Laika, the first dog sent into space, and one centered on Vladimir Komarov, the Soviet cosmonaut who died during a space mission. The dashboard keeps both the narrative difference and the model difference visible at the same time.</p>
+      </article>
+
+      <article class="glass-card reveal">
+        <h3>Rule-based model</h3>
+        <p><strong>TextBlob</strong> uses polarity scores to classify comments as positive, neutral, or negative. It gives a broad overview but can miss context, indirect grief, sarcasm, or subtle emotional language.</p>
+      </article>
+
+      <article class="glass-card reveal">
+        <h3>Transformer model</h3>
+        <p><strong>Twitter-RoBERTa</strong> is a contextual model fine-tuned for social media language. It captures more negative emotional tone in both datasets, especially in the Laika comments.</p>
+      </article>
+    </section>
+
+    <section class="section stats-strip reveal" aria-label="Key numerical findings">
+      <div class="stat-card">
+        <span>Laika · RoBERTa Negative</span>
+        <strong>71.50%</strong>
+        <em>highest negative concentration</em>
+      </div>
+      <div class="stat-card">
+        <span>Komarov · TextBlob Neutral</span>
+        <strong>53.51%</strong>
+        <em>largest neutral share</em>
+      </div>
+      <div class="stat-card">
+        <span>Laika · Model Gap</span>
+        <strong>+31.21 pts</strong>
+        <em>negative share: RoBERTa vs TextBlob</em>
+      </div>
+      <div class="stat-card">
+        <span>Komarov · Model Gap</span>
+        <strong>+20.25 pts</strong>
+        <em>negative share: RoBERTa vs TextBlob</em>
+      </div>
+    </section>
+
+    <section id="explorer" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Interactive Explorer</p>
+        <h2>Choose a narrative and model</h2>
+        <p>Use the controls to view the sentiment distribution for each analysis run. Counts and percentages come from the executed Colab notebook outputs.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <aside class="control-panel reveal">
+          <label for="narrativeSelect">Narrative</label>
+          <select id="narrativeSelect">
+            <option value="Laika">Laika / animal narrative</option>
+            <option value="Komarov">Komarov / human narrative</option>
+          </select>
+
+          <label for="modelSelect">Sentiment model</label>
+          <select id="modelSelect">
+            <option value="TextBlob">TextBlob / rule-based</option>
+            <option value="Twitter-RoBERTa">Twitter-RoBERTa / transformer</option>
+          </select>
+
+          <div class="selected-summary" id="selectedSummary"></div>
+        </aside>
+
+        <div class="chart-card reveal">
+          <div class="chart-toolbar">
+            <h3 id="barTitle">Sentiment distribution</h3>
+            <button class="mini-btn" id="switchChart">Show donut</button>
+          </div>
+          <div id="singleChart" class="plot"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Comparative Dashboard</p>
+        <h2>Model and narrative comparison</h2>
+        <p>The comparison views show how the same YouTube comments shift when interpreted through a rule-based model versus a context-aware transformer model.</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="chart-card reveal">
+          <h3>Sentiment percentages across all runs</h3>
+          <div id="groupedChart" class="plot tall"></div>
+        </div>
+        <div class="chart-card reveal">
+          <h3>Negative sentiment intensity map</h3>
+          <div id="heatmapChart" class="plot tall"></div>
+        </div>
+      </div>
+
+      <div class="table-card reveal">
+        <div class="table-heading">
+          <h3>Aggregate results table</h3>
+          <input type="search" id="tableSearch" placeholder="Filter by narrative, model, sentiment..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Narrative</th>
+                <th>Model</th>
+                <th>Type</th>
+                <th>Sentiment</th>
+                <th>Count</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Interpretation</p>
+        <h2>What the comparison shows</h2>
+      </div>
+
+      <div class="findings-grid">
+        <article class="finding-card reveal">
+          <span class="badge">01</span>
+          <h3>Laika produces stronger negative affect</h3>
+          <p>The transformer model identifies the Laika dataset as overwhelmingly negative, with 71.50% of comments classified as negative. This suggests that animal suffering and ethical memory around space experimentation produces especially intense emotional response.</p>
+        </article>
+        <article class="finding-card reveal">
+          <span class="badge">02</span>
+          <h3>Komarov comments appear more reflective</h3>
+          <p>In the human dataset, TextBlob places 53.51% of comments in the neutral category. This indicates that many comments may be descriptive, historical, informational, or reflective rather than directly emotional.</p>
+        </article>
+        <article class="finding-card reveal">
+          <span class="badge">03</span>
+          <h3>Model choice changes the story</h3>
+          <p>TextBlob tends to give a more balanced or neutral distribution. Twitter-RoBERTa consistently increases the negative share, showing that contextual models can reveal emotional intensity that polarity-based scoring may underrepresent.</p>
+        </article>
+        <article class="finding-card reveal">
+          <span class="badge">04</span>
+          <h3>Digital memory is method-dependent</h3>
+          <p>The same comment culture can look different depending on the computational lens. This is important for Digital Humanities, because methods do not simply measure emotion; they shape how emotional memory becomes visible.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="methodology" class="section methodology">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Methodology</p>
+        <h2>From YouTube comments to interactive interpretation</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="reveal">
+          <span>1</span>
+          <div><h3>Data loading</h3><p>YouTube comment datasets for Laika and Vladimir Komarov were loaded in Google Colab using Pandas.</p></div>
+        </li>
+        <li class="reveal">
+          <span>2</span>
+          <div><h3>Text cleaning</h3><p>Emojis, non-ASCII characters, numbers, and repeated spaces were removed to standardize the text.</p></div>
+        </li>
+        <li class="reveal">
+          <span>3</span>
+          <div><h3>Language filtering</h3><p>Only English-language comments were retained using language detection so that both models received comparable input.</p></div>
+        </li>
+        <li class="reveal">
+          <span>4</span>
+          <div><h3>Rule-based sentiment</h3><p>TextBlob classified comments using polarity thresholds: positive above 0.1, negative below -0.1, and neutral in between.</p></div>
+        </li>
+        <li class="reveal">
+          <span>5</span>
+          <div><h3>Transformer sentiment</h3><p>Twitter-RoBERTa processed comments in batches with a short maximum token length suited to YouTube comments.</p></div>
+        </li>
+        <li class="reveal">
+          <span>6</span>
+          <div><h3>Visualization</h3><p>Plotly-based interactive charts were used to compare sentiment distributions across narratives and models.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section limitations">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Limitations</p>
+        <h2>Important cautions</h2>
+      </div>
+      <div class="limitations-grid">
+        <article class="glass-card reveal">
+          <h3>Dataset size imbalance</h3>
+          <p>The Laika dataset is much larger than the Komarov dataset. This may make the Laika results more stable and the Komarov results more sensitive to variation.</p>
+        </article>
+        <article class="glass-card reveal">
+          <h3>English-language filtering</h3>
+          <p>Only English comments were analyzed. This excludes multilingual audience responses and may not represent the full global comment culture around these videos.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Comparative Sentiment Analysis of YouTube Comments on Animal and Human Space Mission Narratives</p>
+    <p>Prepared for a Digital Humanities sentiment analysis study · Built as a static GitHub Pages-ready website.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

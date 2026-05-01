@@ -1,0 +1,136 @@
+{
+  "results": [
+    {
+      "narrative": "Laika",
+      "subject": "Animal space mission narrative",
+      "video": "What Happened to Laika in Space? The Space Dog",
+      "creator": "Mr Scientific",
+      "model": "TextBlob",
+      "model_type": "Rule-based",
+      "sentiment": "Neutral",
+      "count": 16862,
+      "percentage": 41.44
+    },
+    {
+      "narrative": "Laika",
+      "subject": "Animal space mission narrative",
+      "video": "What Happened to Laika in Space? The Space Dog",
+      "creator": "Mr Scientific",
+      "model": "TextBlob",
+      "model_type": "Rule-based",
+      "sentiment": "Negative",
+      "count": 16398,
+      "percentage": 40.29
+    },
+    {
+      "narrative": "Laika",
+      "subject": "Animal space mission narrative",
+      "video": "What Happened to Laika in Space? The Space Dog",
+      "creator": "Mr Scientific",
+      "model": "TextBlob",
+      "model_type": "Rule-based",
+      "sentiment": "Positive",
+      "count": 7435,
+      "percentage": 18.27
+    },
+    {
+      "narrative": "Laika",
+      "subject": "Animal space mission narrative",
+      "video": "What Happened to Laika in Space? The Space Dog",
+      "creator": "Mr Scientific",
+      "model": "Twitter-RoBERTa",
+      "model_type": "Transformer",
+      "sentiment": "Negative",
+      "count": 29066,
+      "percentage": 71.5
+    },
+    {
+      "narrative": "Laika",
+      "subject": "Animal space mission narrative",
+      "video": "What Happened to Laika in Space? The Space Dog",
+      "creator": "Mr Scientific",
+      "model": "Twitter-RoBERTa",
+      "model_type": "Transformer",
+      "sentiment": "Neutral",
+      "count": 7956,
+      "percentage": 19.57
+    },
+    {
+      "narrative": "Laika",
+      "subject": "Animal space mission narrative",
+      "video": "What Happened to Laika in Space? The Space Dog",
+      "creator": "Mr Scientific",
+      "model": "Twitter-RoBERTa",
+      "model_type": "Transformer",
+      "sentiment": "Positive",
+      "count": 3631,
+      "percentage": 8.93
+    },
+    {
+      "narrative": "Komarov",
+      "subject": "Human space mission narrative",
+      "video": "Story of Man Who Fell From Space!",
+      "creator": "Mr Scientific",
+      "model": "TextBlob",
+      "model_type": "Rule-based",
+      "sentiment": "Neutral",
+      "count": 3910,
+      "percentage": 53.51
+    },
+    {
+      "narrative": "Komarov",
+      "subject": "Human space mission narrative",
+      "video": "Story of Man Who Fell From Space!",
+      "creator": "Mr Scientific",
+      "model": "TextBlob",
+      "model_type": "Rule-based",
+      "sentiment": "Negative",
+      "count": 1749,
+      "percentage": 23.94
+    },
+    {
+      "narrative": "Komarov",
+      "subject": "Human space mission narrative",
+      "video": "Story of Man Who Fell From Space!",
+      "creator": "Mr Scientific",
+      "model": "TextBlob",
+      "model_type": "Rule-based",
+      "sentiment": "Positive",
+      "count": 1648,
+      "percentage": 22.55
+    },
+    {
+      "narrative": "Komarov",
+      "subject": "Human space mission narrative",
+      "video": "Story of Man Who Fell From Space!",
+      "creator": "Mr Scientific",
+      "model": "Twitter-RoBERTa",
+      "model_type": "Transformer",
+      "sentiment": "Negative",
+      "count": 3224,
+      "percentage": 44.19
+    },
+    {
+      "narrative": "Komarov",
+      "subject": "Human space mission narrative",
+      "video": "Story of Man Who Fell From Space!",
+      "creator": "Mr Scientific",
+      "model": "Twitter-RoBERTa",
+      "model_type": "Transformer",
+      "sentiment": "Neutral",
+      "count": 2983,
+      "percentage": 40.89
+    },
+    {
+      "narrative": "Komarov",
+      "subject": "Human space mission narrative",
+      "video": "Story of Man Who Fell From Space!",
+      "creator": "Mr Scientific",
+      "model": "Twitter-RoBERTa",
+      "model_type": "Transformer",
+      "sentiment": "Positive",
+      "count": 1088,
+      "percentage": 14.91
+    }
+  ]
+}
